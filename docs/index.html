@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self';font-src 'self';connect-src 'self';manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<title>Min økonomi</title>
+<meta name="description" content="Før utgifter og følg budsjettet. Tallene blir på din egen enhet.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffc93c" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#22134f" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Min økonomi"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikoner/ikon-180.png"><link rel="icon" href="ikoner/ikon-192.png">
+<link rel="stylesheet" href="stil.css"></head><body>
+<section class="band hint" id="install" hidden><strong>Legg appen på Hjem-skjermen før du begynner</strong>
+<ol><li>Trykk på Del-knappen i Safari, firkanten med pil opp. Ser du den ikke, trykk først på de tre prikkene.</li><li>Velg «Legg til på Hjem-skjerm», og trykk «Legg til».</li><li>Åpne appen fra det nye ikonet.</li></ol>
+<p>Utgifter du fører her i nettleseren, blir ikke med over til ikonet.</p></section>
+<section class="band hint" id="remind" hidden><p><strong>På tide med en sikkerhetskopi?</strong> Tallene dine finnes bare på denne enheten.</p><div class="acts"><button type="button" id="rnow">Ta kopi nå</button><button type="button" id="rlater">Senere</button></div></section>
+<header class="band"><canvas id="sea" aria-hidden="true"></canvas><div class="top"><div class="left">
+<h1>Min økonomi</h1>
+<div class="nav"><button id="prev" aria-label="Forrige måned">‹</button><b id="month" aria-live="polite"></b><button id="next" aria-label="Neste måned">›</button><button id="today">Denne måneden</button></div>
+<div class="num" id="total">…</div><div class="pill"><span id="sum"></span><button type="button" class="i" data-i="t-sum" aria-controls="t-sum" aria-expanded="false" aria-label="Mer om månedssummen">i</button></div><p class="tip" id="t-sum" hidden></p>
+<div class="cheer"><span id="cheer" aria-live="polite">Hei! Så fint at du er her.</span><button type="button" id="more">Mer ros</button></div>
+<div id="zone"><span id="limit"></span></div></div>
+<form class="card" id="form" novalidate>
+<strong id="ftitle">Ny utgift</strong>
+<div class="two"><label>Beløp i kroner<input id="amount" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Dato<input id="date" type="date"></label></div>
+<fieldset><legend>Kategori</legend><div class="chips" id="chips"></div>
+<div class="add" id="addbox" hidden><label>Navn på kategori<input id="newname" maxlength="40"></label><label>Sammenlign med<select id="newref"></select></label><button type="button" id="addcat">Legg til</button></div></fieldset>
+<label>Notat (valgfritt)<input id="note" maxlength="120" autocomplete="off"></label>
+<div id="err" role="alert" hidden></div>
+<div class="acts"><button class="main" id="save" disabled>Lagre utgift</button><button type="button" id="cancel" hidden>Avbryt</button></div>
+</form></div></header>
+<div class="status" id="status" role="status">Henter utgiftene dine …</div>
+<section class="band save"><div class="duo"><div><div class="h"><h2>Merker</h2><button type="button" class="i" data-i="t-bad" aria-controls="t-bad" aria-expanded="false" aria-label="Mer om merkene">i</button></div><p class="tip" id="t-bad" hidden>Merkene gjelder måneden du ser på, fra første utgift du la inn. Dager uten registrerte utgifter teller som kjøpefrie.</p><div class="badges" id="badges"></div></div>
+<div><div class="h"><h2 id="gtitle">Sparemål</h2><button type="button" class="i" data-i="t-goal" aria-controls="t-goal" aria-expanded="false" aria-label="Mer om sparemålet">i</button></div><p class="tip" id="t-goal" hidden>Her noterer du hva du har satt av. Appen flytter ikke penger, og beløpet telles ikke som forbruk.</p>
+<div id="pig" aria-hidden="true"></div>
+<div id="gview" hidden><div class="num pct" id="pct"></div><p id="gleft"></p><div class="quick"><button type="button" data-q="50">+50</button><button type="button" data-q="100">+100</button><button type="button" data-q="200">+200</button><input id="dep" inputmode="decimal" autocomplete="off" aria-label="Annet beløp i kroner" placeholder="Beløp"><button type="button" class="main" id="depbtn">Sett av</button></div>
+<p class="soft" id="gest"></p><details style="margin-top:12px"><summary>Det du har satt av</summary><div id="deps"></div><div class="acts" style="margin:12px 0"><button type="button" id="gedit">Endre mål</button><button type="button" id="gnew">Nytt mål</button></div></details></div>
+<div class="mk" id="gform"><label>Hva sparer du til?<input id="gname" maxlength="40" autocomplete="off" placeholder="En tur til Roma"></label><label>Beløp<input id="gtarget" inputmode="decimal" autocomplete="off" placeholder="10 000"></label><div class="acts"><button type="button" class="main" id="gsave" disabled>Lag sparemål</button><button type="button" id="gcancel" hidden>Avbryt</button></div></div></div></div></section>
+<section class="band day"><div class="h"><h2>Per dag</h2><button type="button" class="i" data-i="daynote" aria-controls="daynote" aria-expanded="false" aria-label="Mer om tallene per dag">i</button></div><p class="tip" id="daynote" hidden></p>
+<div class="keys" id="keys"></div><div id="days" role="group" aria-label="Forbruk per dag"></div><div class="ax" id="ax"></div>
+<p id="dayinfo" aria-live="polite"></p></section>
+<section class="band"><div class="h"><h2>Mot budsjettet</h2><button type="button" class="i" data-i="t-ref" aria-controls="t-ref" aria-expanded="false" aria-label="Mer om referansebudsjettet">i</button></div><p class="tip" id="t-ref" hidden>SIFOs referansebudsjett viser et rimelig forbruk for én person som bor alene. Trykk på «i» ved en post for å se hva den dekker.</p>
+<div class="who"><label>Satser for<select id="sex"><option value="s">Snitt kvinne/mann</option><option value="k">Kvinne</option><option value="m">Mann</option></select></label>
+<label>Alder<select id="age"><option value="0">18–24 år</option><option value="1">25–50 år</option><option value="2">51–66 år</option><option value="3">67–70 år</option><option value="4">Over 70 år</option></select></label>
+<label>Bil<select id="car"><option value="0">Ingen bil</option><option value="2245">Elbil</option><option value="3375">Bensin/diesel</option></select></label></div>
+<p class="soft" id="whonote"></p><div id="cmp"></div>
+<div class="h" style="margin-top:32px"><h2 style="font-size:18px">Uten sats</h2><button type="button" class="i" data-i="t-no" aria-controls="t-no" aria-expanded="false" aria-label="Mer om kategorier uten sats">i</button></div><p class="tip" id="t-no" hidden>Dette er med i månedssummen, men SIFO har ingen sats å måle det mot.</p><div id="noref"></div>
+</section>
+<section class="band cols"><div><div class="head"><h2>Utgifter</h2><input id="q" type="search" aria-label="Søk i måneden" placeholder="Søk"></div><div id="list"></div></div>
+<div><h2>Seks måneder</h2><div id="trend" style="margin-top:16px"></div><button id="csv" style="margin-top:16px">Last ned (CSV)</button></div></section>
+<section class="band keep"><div class="h"><h2>Ta vare på tallene</h2><button type="button" class="i" data-i="t-keep" aria-controls="t-keep" aria-expanded="false" aria-label="Mer om lagring">i</button></div>
+<p class="tip" id="t-keep" hidden>Sletter du appen fra telefonen, forsvinner tallene. Med en sikkerhetskopi kan du hente dem inn igjen, også på en ny telefon. «Hent inn fil» tar imot sikkerhetskopier og CSV-filen fra appen i Claude. Det du allerede har, blir aldri overskrevet.</p>
+<p id="keepinfo"></p>
+<div class="acts"><button type="button" class="main" id="backup">Ta sikkerhetskopi</button><button type="button" id="restore">Hent inn fil</button><input type="file" id="file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden></div></section>
+<section class="band" style="padding-top:32px"><details id="catbox"><summary>Endre kategorier</summary><p class="soft">Endre navn og hva kategorien måles mot. Skjuler du en, blir utgiftene værende.</p><div id="cats"></div></details>
+<details><summary>Om tallene og kildene</summary>
+<p>SIFOs referansebudsjett 2026 fra OsloMet, med priser fra februar 2026. Det er et rimelig nivå, ikke hva folk bruker i snitt. Samme satser brukes for alle måneder.</p>
+<p>Ikke med hos SIFO: bolig, strøm, ferie, uteliv, alkohol, tobakk og dyre hobbyer.</p>
+<p class="soft">Kilder: <a href="https://www.oslomet.no/om/sifo/referansebudsjettet/">OsloMet</a> og <a href="https://hdl.handle.net/11250/5517284">SIFO-rapport 9-2026</a>. Satsene er hentet via <a href="https://www.smartepenger.no/okonomisk-styring/304-forbruksutgifter">Smarte Penger</a> og <a href="https://www.gjeld.net/privatokonomi/sifo-referansebudsjett">Gjeld.net</a>.</p></details></section>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+<script src="lager.js"></script><script src="app.js"></script></body></html>
